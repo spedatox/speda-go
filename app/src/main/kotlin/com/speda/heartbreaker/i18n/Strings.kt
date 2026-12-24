@@ -48,6 +48,7 @@ data class AppStrings(
     val protocols: Protocols,
     val skyfall: Skyfall,
     val chatMain: ChatMain,
+    val phoneTools: PhoneTools,
     val toolStatus: ToolStatus,
     val hud: Hud,
     val toolFeed: ToolFeed,
@@ -406,6 +407,36 @@ data class AppStrings(
         val deviceBridgeOff: String,
         val deviceBridgeNoPush: String,
         val deviceBridgeWaiting: (Int) -> String,
+        val deviceBridgeUnknown: (Int) -> String,
+        val deviceBridgeChecked: String,
+        val deviceBridgeNeedsNotifications: String,
+        val deviceBridgeAllowNotifications: String,
+        val agentCallsOn: String,
+        val agentCallsOff: String,
+        val agentCallsAllow: String,
+        val agentCallsOpenSettings: String,
+        val agentCallsNeedContacts: String,
+        val agentCallsAllowContacts: String,
+        val agentCallsTest: String,
+        val agentCallsTestMessage: String,
+        val agentCallsTestFailed: String,
+    )
+
+    /** What the phone itself shows when an agent sets an alarm or asks to open something. */
+    data class PhoneTools(
+        val alarmChannel: String,
+        val missedChannel: String,
+        val requestChannel: String,
+        val alarm: String,
+        val timer: String,
+        val dismiss: String,
+        val snooze: String,
+        val missed: (String) -> String,
+        val navigateTo: (String) -> String,
+        val openApp: (String) -> String,
+        val openLink: (String) -> String,
+        val playMusic: (String) -> String,
+        val tapToOpen: String,
     )
 
     data class SettingsAutomations(
@@ -661,6 +692,9 @@ data class AppStrings(
         val containmentActive: String,
         val containmentInactive: String,
         val portsSealed: String,
+        val liftsItself: (String) -> String,
+        val standDownFailed: String,
+        val lockdownThreat: String,
         val acceptingNormally: String,
         val standDown: String,
         val containmentStoodDown: String,
@@ -838,6 +872,8 @@ data class AppStrings(
         val timeoutNoAck: (Int) -> String,
         val timeoutToolStuck: (Int) -> String,
         val timeoutNoStream: (String, Int) -> String,
+        /** Keyed by the server's phone_state (app/services/device_bridge.py). */
+        val phoneStates: Map<String, String>,
     )
 
     data class Hud(

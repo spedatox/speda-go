@@ -18,6 +18,7 @@ class HeartbreakerApp : Application() {
     override fun onCreate() {
         super.onCreate()
         graph = AppGraph(this)
+        graph.calls.register()
 
         // Re-register the installation with Igor on every start. The FID is
         // stable, so this is normally a no-op write — but it is also the only
@@ -29,6 +30,10 @@ class HeartbreakerApp : Application() {
         // and a failure means push is off, not that the app is broken.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             graph.push.register()
+        }
+        // A force stop clears AlarmManager without any broadcast; opening the app repairs it.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            runCatching { graph.alarms.rearm() }.onFailure { android.util.Log.e("PhoneAlarms", "re-arm failed", it) }
         }
     }
 }
