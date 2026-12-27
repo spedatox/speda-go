@@ -3,6 +3,7 @@
 
 package com.speda.heartbreaker.ui.systems
 
+import com.speda.heartbreaker.designsystem.theme.hud
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +34,7 @@ import com.speda.heartbreaker.data.LegionModelInfo
 import com.speda.heartbreaker.data.ModelInfo
 import com.speda.heartbreaker.designsystem.brand.Brands
 import com.speda.heartbreaker.designsystem.theme.LocalHbPalette
+import com.speda.heartbreaker.designsystem.theme.Tone
 import com.speda.heartbreaker.designsystem.type.HbType
 import com.speda.heartbreaker.designsystem.icons.HbGlyphs
 import com.speda.heartbreaker.i18n.LocalStrings
@@ -209,7 +211,7 @@ private fun ProviderGroup(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            HbText(provider.uppercase(Locale.ENGLISH), style = HbType.readout.copy(fontSize = 9.sp), color = palette.accentBright, maxLines = 1)
+            HbText(provider.hud(Locale.ENGLISH), style = HbType.readout.copy(fontSize = 9.sp), color = palette.accentBright, maxLines = 1)
             HbText("· $count", style = HbType.readout.copy(fontSize = 9.sp), color = palette.textFaint)
             Spacer(Modifier.weight(1f))
             if (open) HbGlyphs.ChevronUp(palette.icon, size = 8.dp) else HbGlyphs.ChevronDown(palette.icon, size = 8.dp)
@@ -230,7 +232,7 @@ private fun ModelRow(m: ModelInfo, active: Boolean, onClick: () -> Unit) {
             Modifier.size(7.dp).clip(CircleShape).background(if (active) palette.amber else palette.accent.copy(alpha = 0.18f)),
         )
         Column(Modifier.weight(1f)) {
-            HbText(m.name.ifEmpty { m.id }, style = HbType.readout.copy(fontSize = 12.sp), color = if (active) Color.White else palette.textDim, caps = true, maxLines = 1)
+            HbText(m.name.ifEmpty { m.id }, style = HbType.readout.copy(fontSize = 12.sp), color = if (active) Tone.white else palette.textDim, caps = true, maxLines = 1)
             if (m.description.isNotEmpty()) {
                 HbText(m.description, style = HbType.readout.copy(fontSize = 9.5.sp), color = palette.textFaint, maxLines = 1)
             }
@@ -289,7 +291,7 @@ private fun AgentCoreRow(
                 HbText(Brands.monogram(info.agentId), style = HbType.readout.copy(fontSize = 9.sp), color = color)
             }
             Column(Modifier.weight(1f)) {
-                HbText(info.agentId.uppercase(Locale.ENGLISH), style = HbType.readout.copy(fontSize = 11.sp), color = color, maxLines = 1)
+                HbText(info.agentId.hud(Locale.ENGLISH), style = HbType.readout.copy(fontSize = 11.sp), color = color, maxLines = 1)
                 HbText(
                     if (pinned) t.routingMatrix.pinnedTo(info.override.orEmpty()) else profileLabel,
                     style = HbType.readout.copy(fontSize = 9.sp),
@@ -319,7 +321,7 @@ private fun AgentCoreRow(
             Column(Modifier.fillMaxWidth().padding(start = 34.dp, top = 4.dp)) {
                 OptionRow(profileLabel, selected = !pinned) { onPin(null); expanded = false }
                 models.forEach { m ->
-                    OptionRow(m.name.ifEmpty { m.id }.uppercase(Locale.ENGLISH), selected = info.override == m.id) {
+                    OptionRow(m.name.ifEmpty { m.id }.hud(Locale.ENGLISH), selected = info.override == m.id) {
                         onPin(m.id); expanded = false
                     }
                 }
@@ -335,7 +337,7 @@ private fun AgentCoreRow(
                 Spacer(Modifier.height(4.dp))
                 OptionRow(profileLabel, selected = !tgPinned) { onPinTelegram(null); tgExpanded = false }
                 models.forEach { m ->
-                    OptionRow(m.name.ifEmpty { m.id }.uppercase(Locale.ENGLISH), selected = info.telegramOverride == m.id) {
+                    OptionRow(m.name.ifEmpty { m.id }.hud(Locale.ENGLISH), selected = info.telegramOverride == m.id) {
                         onPinTelegram(m.id); tgExpanded = false
                     }
                 }
@@ -352,7 +354,7 @@ private fun LegionCoreRow(info: LegionModelInfo, models: List<ModelInfo>, onPin:
     val pinned = info.override != null
     // A legionnaire has no model of its own to fall back to — its default is a
     // RULE resolved against whichever agent deployed it, so name the rule.
-    val policyLabel = t.routingMatrix.effortLabel(info.effort.uppercase(Locale.ENGLISH), info.derivedFrom.uppercase(Locale.ENGLISH))
+    val policyLabel = t.routingMatrix.effortLabel(info.effort.hud(Locale.ENGLISH), info.derivedFrom.hud(Locale.ENGLISH))
 
     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Row(
@@ -364,10 +366,10 @@ private fun LegionCoreRow(info: LegionModelInfo, models: List<ModelInfo>, onPin:
                 Modifier.size(24.dp).clip(CircleShape).background(palette.amber.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center,
             ) {
-                HbText(info.workerId.take(2).uppercase(Locale.ENGLISH), style = HbType.readout.copy(fontSize = 9.sp), color = palette.amber)
+                HbText(info.workerId.take(2).hud(Locale.ENGLISH), style = HbType.readout.copy(fontSize = 9.sp), color = palette.amber)
             }
             Column(Modifier.weight(1f)) {
-                HbText(info.workerId.uppercase(Locale.ENGLISH), style = HbType.readout.copy(fontSize = 11.sp), color = palette.amber, maxLines = 1)
+                HbText(info.workerId.hud(Locale.ENGLISH), style = HbType.readout.copy(fontSize = 11.sp), color = palette.amber, maxLines = 1)
                 HbText(
                     if (pinned) t.routingMatrix.pinnedTo(info.override.orEmpty()) else policyLabel,
                     style = HbType.readout.copy(fontSize = 9.sp),
@@ -382,7 +384,7 @@ private fun LegionCoreRow(info: LegionModelInfo, models: List<ModelInfo>, onPin:
                 HbText(info.whenToUse, style = HbType.readout.copy(fontSize = 9.sp), color = palette.textFaint, modifier = Modifier.padding(bottom = 4.dp))
                 OptionRow(policyLabel, selected = !pinned) { onPin(null); expanded = false }
                 models.forEach { m ->
-                    OptionRow(m.name.ifEmpty { m.id }.uppercase(Locale.ENGLISH), selected = info.override == m.id) {
+                    OptionRow(m.name.ifEmpty { m.id }.hud(Locale.ENGLISH), selected = info.override == m.id) {
                         onPin(m.id); expanded = false
                     }
                 }
@@ -405,4 +407,4 @@ private fun OptionRow(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 private fun hexColor(hex: String): Color =
-    runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(Color(0xFF5D7F8A))
+    runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(Tone.goUnknownAgent)

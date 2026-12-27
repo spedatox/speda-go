@@ -3,6 +3,8 @@
 
 package com.speda.heartbreaker.ui.prose
 
+import com.speda.heartbreaker.designsystem.theme.tracked
+import com.speda.heartbreaker.designsystem.theme.hbCorner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -29,6 +30,7 @@ import com.speda.heartbreaker.designsystem.glass.HbGlassShape
 import com.speda.heartbreaker.designsystem.glass.hbGlass
 import com.speda.heartbreaker.designsystem.theme.HbPalette
 import com.speda.heartbreaker.designsystem.theme.LocalHbPalette
+import com.speda.heartbreaker.designsystem.theme.Tone
 import com.speda.heartbreaker.designsystem.type.HbType
 import com.speda.heartbreaker.domain.BusEntry
 import com.speda.heartbreaker.domain.looksIncomplete
@@ -63,15 +65,15 @@ fun BusBlock(raw: String, modifier: Modifier = Modifier) {
                 BasicText(
                     AnnotatedString(t.bus.busStop(spec.stopNumber)),
                     style = HbType.headerBar.copy(
-                        fontSize = 15.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.18.em,
-                        color = Color.White,
+                        fontSize = 15.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.18.tracked,
+                        color = Tone.white,
                     ),
                     maxLines = 1,
                 )
                 BasicText(
                     AnnotatedString(if (liveCount > 0) t.bus.live(liveCount) else t.bus.schedule),
                     style = HbType.readout.copy(
-                        fontSize = 10.sp, letterSpacing = 0.12.em,
+                        fontSize = 10.sp, letterSpacing = 0.12.tracked,
                         color = if (liveCount > 0) palette.green else palette.textFaint,
                     ),
                 )
@@ -102,7 +104,7 @@ private fun BusRow(e: BusEntry, palette: HbPalette) {
         Modifier
             .fillMaxWidth()
             .padding(bottom = 6.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(hbCorner(8.dp))
             .background(palette.accent.copy(alpha = 0.06f))
             .padding(horizontal = 10.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -112,7 +114,7 @@ private fun BusRow(e: BusEntry, palette: HbPalette) {
             BasicText(
                 AnnotatedString(e.line),
                 style = HbType.readout.copy(
-                    fontSize = 12.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.04.em,
+                    fontSize = 12.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.04.tracked,
                     color = palette.accentBright,
                 ),
             )
@@ -130,7 +132,7 @@ private fun BusRow(e: BusEntry, palette: HbPalette) {
                 if (subParts.isNotEmpty()) {
                     BasicText(
                         AnnotatedString(subParts.joinToString(" · ")),
-                        style = HbType.readout.copy(fontSize = 9.5.sp, letterSpacing = 0.03.em, color = palette.textFaint),
+                        style = HbType.readout.copy(fontSize = 9.5.sp, letterSpacing = 0.03.tracked, color = palette.textFaint),
                         modifier = Modifier.padding(top = 2.dp),
                     )
                 }

@@ -15,10 +15,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.composed
 import com.speda.heartbreaker.designsystem.theme.HbPalette
 import com.speda.heartbreaker.designsystem.theme.LocalHbPalette
+import com.speda.heartbreaker.designsystem.theme.Look
+import com.speda.heartbreaker.designsystem.theme.Tone
+import com.speda.heartbreaker.designsystem.theme.hbCorner
+import com.speda.heartbreaker.designsystem.theme.hbPill
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
@@ -86,12 +89,12 @@ sealed interface HbGlassState {
 }
 
 fun HbGlassShape.toShape(): Shape = when (this) {
-    HbGlassShape.Island -> RoundedCornerShape(26.dp)
-    HbGlassShape.Card -> RoundedCornerShape(22.dp)
-    HbGlassShape.Ctl -> RoundedCornerShape(16.dp)
-    HbGlassShape.Tile -> RoundedCornerShape(14.dp)
-    HbGlassShape.Pill -> RoundedCornerShape(percent = 50)
-    HbGlassShape.CardTop -> RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
+    HbGlassShape.Island -> hbCorner(26.dp)
+    HbGlassShape.Card -> hbCorner(22.dp)
+    HbGlassShape.Ctl -> hbCorner(16.dp)
+    HbGlassShape.Tile -> hbCorner(14.dp)
+    HbGlassShape.Pill -> hbPill()
+    HbGlassShape.CardTop -> hbCorner(22.dp, 22.dp, 0.dp, 0.dp)
 }
 
 // Fixed white light-stack alphas — meaning-independent, not re-hued.
@@ -134,6 +137,7 @@ private fun Modifier.hbGlassInternal(
     if (state is HbGlassState.Ghost) return this // invisible slab; hover wash handled by caller
 
     val cs = shape.toShape()
+    val lit = Look.spec.glass
     val active = state is HbGlassState.Active
 
     // Menus occlude on their own (nested backdrop roots cancel their blur).
@@ -167,7 +171,7 @@ private fun Modifier.hbGlassInternal(
         // falls back to the occluding fill — the degradation the CSS itself
         // sanctions, since nested backdrop roots cancel a child's blur anyway.
         .then(
-            if (haze != null) {
+            if (haze != null && lit) {
                 Modifier.hazeEffect(state = haze) {
                     blurRadius = BLUR_RADIUS
                     backgroundColor = palette.void
@@ -199,17 +203,18 @@ private fun Modifier.hbGlassInternal(
 
             val stroke = Stroke(width = one)
             val rimLight = Brush.verticalGradient(
-                0f to Color.White.copy(alpha = topSpecular),
-                0.5f to Color.White.copy(alpha = topSpecular * 0.18f),
-                1f to Color.White.copy(alpha = bottomRim),
+                0f to Tone.white.copy(alpha = topSpecular),
+                0.5f to Tone.white.copy(alpha = topSpecular * 0.18f),
+                1f to Tone.white.copy(alpha = bottomRim),
             )
             onDrawWithContent {
                 drawContent()
                 drawRoundRect(color = border, cornerRadius = CornerRadius(r, r), style = stroke)
+                if (!lit) return@onDrawWithContent
                 drawRoundRect(brush = rimLight, cornerRadius = CornerRadius(r, r), style = stroke)
             // Inner glass glow — a faint inset white stroke (`inset 0 0 2px white .05`).
             drawRoundRect(
-                color = Color.White.copy(alpha = GlassLight.INNER_GLOW),
+                color = Tone.white.copy(alpha = GlassLight.INNER_GLOW),
                 topLeft = Offset(one, one),
                 size = Size(size.width - one * 2, size.height - one * 2),
                 cornerRadius = CornerRadius((r - one).coerceAtLeast(0f), (r - one).coerceAtLeast(0f)),
@@ -222,11 +227,11 @@ private fun Modifier.hbGlassInternal(
 /** First-corner radius in px for [shape]; Pill resolves to half the min side at draw time. */
 private fun androidx.compose.ui.draw.CacheDrawScope.firstCornerRadiusPx(shape: HbGlassShape): Float =
     when (shape) {
-        HbGlassShape.Island -> 26.dp.toPx()
-        HbGlassShape.Card, HbGlassShape.CardTop -> 22.dp.toPx()
-        HbGlassShape.Ctl -> 16.dp.toPx()
-        HbGlassShape.Tile -> 14.dp.toPx()
-        HbGlassShape.Pill -> minOf(size.width, size.height) / 2f
+        HbGlassShape.Island -> 26.dp.toPx() * Look.spec.corners
+        HbGlassShape.Card, HbGlassShape.CardTop -> 22.dp.toPx() * Look.spec.corners
+        HbGlassShape.Ctl -> 16.dp.toPx() * Look.spec.corners
+        HbGlassShape.Tile -> 14.dp.toPx() * Look.spec.corners
+        HbGlassShape.Pill -> if (Look.spec.corners < 1f) 12.dp.toPx() * Look.spec.corners else minOf(size.width, size.height) / 2f
     }
 
 /** Padding presets matching common CSS glass insets (kept here so call sites stay terse). */

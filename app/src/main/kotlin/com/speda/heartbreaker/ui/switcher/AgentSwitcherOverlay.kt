@@ -3,6 +3,8 @@
 
 package com.speda.heartbreaker.ui.switcher
 
+import com.speda.heartbreaker.designsystem.theme.tracked
+import com.speda.heartbreaker.designsystem.theme.hbCorner
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
@@ -36,7 +38,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,13 +61,13 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.speda.heartbreaker.designsystem.brand.AgentMark
 import com.speda.heartbreaker.designsystem.brand.AgentMarks
 import com.speda.heartbreaker.designsystem.brand.Brands
 import com.speda.heartbreaker.designsystem.theme.LocalHbPalette
 import com.speda.heartbreaker.designsystem.theme.ThemeEngine
+import com.speda.heartbreaker.designsystem.theme.Tone
 import com.speda.heartbreaker.designsystem.type.HbType
 import com.speda.heartbreaker.i18n.LocalStrings
 import com.speda.heartbreaker.ui.HbText
@@ -131,7 +132,7 @@ fun AgentSwitcherOverlay(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xFF020406))
+            .background(Tone.inkVoid)
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose),
     ) {
         // Ambient background glow
@@ -154,9 +155,9 @@ fun AgentSwitcherOverlay(
             verticalArrangement = Arrangement.Center,
         ) {
             // ── Title ─────────────────────────────────────────────────────────
-            HbText(t.agentSwitcher.eyebrow, style = HbType.readout.copy(fontSize = 10.sp, letterSpacing = 0.28.em), color = selColor, caps = true)
+            HbText(t.agentSwitcher.eyebrow, style = HbType.readout.copy(fontSize = 10.sp, letterSpacing = 0.28.tracked), color = selColor, caps = true)
             Spacer(Modifier.height(10.dp))
-            HbText(t.agentSwitcher.title, style = HbType.headerBar.copy(fontSize = 26.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.24.em), color = Color(0xFFEEF7FA), caps = true)
+            HbText(t.agentSwitcher.title, style = HbType.headerBar.copy(fontSize = 26.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.24.tracked), color = Tone.textTitle, caps = true)
             Spacer(Modifier.height(10.dp))
             Box(
                 Modifier.width(200.dp).height(2.dp)
@@ -213,22 +214,22 @@ fun AgentSwitcherOverlay(
                 Column(
                     Modifier
                         .padding(horizontal = 24.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFF081018).copy(alpha = 0.72f))
+                        .clip(hbCorner(12.dp))
+                        .background(Tone.goCard.copy(alpha = 0.72f))
                         .padding(horizontal = 22.dp, vertical = 12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     HbText(
                         "${targetBrand?.name} · ${targetBrand?.modelNumber}",
-                        style = HbType.headerBar.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.18.em),
-                        color = Color(0xFFEEF7FA),
+                        style = HbType.headerBar.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.18.tracked),
+                        color = Tone.textTitle,
                         caps = true,
                         maxLines = 1,
                     )
                     Spacer(Modifier.height(4.dp))
                     HbText(
                         targetBrand?.tagline ?: "",
-                        style = HbType.readout.copy(fontSize = 11.sp, letterSpacing = 0.06.em),
+                        style = HbType.readout.copy(fontSize = 11.sp, letterSpacing = 0.06.tracked),
                         color = LocalHbPalette.current.textDim,
                         caps = true,
                         maxLines = 1,
@@ -241,7 +242,7 @@ fun AgentSwitcherOverlay(
             // ── Hint ──────────────────────────────────────────────────────────
             HbText(
                 t.agentSwitcher.hint,
-                style = HbType.readout.copy(fontSize = 10.sp, letterSpacing = 0.14.em),
+                style = HbType.readout.copy(fontSize = 10.sp, letterSpacing = 0.14.tracked),
                 color = LocalHbPalette.current.amberBright,
                 caps = true,
             )
@@ -299,8 +300,8 @@ private fun Pod(
                 ) {
                     HbText(
                         Brands.monogram(id),
-                        style = HbType.headerBar.copy(fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.06.em),
-                        color = if (selected) Color.White else color,
+                        style = HbType.headerBar.copy(fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.06.tracked),
+                        color = if (selected) Tone.white else color,
                     )
                 }
             }
@@ -308,14 +309,14 @@ private fun Pod(
         Spacer(Modifier.height(12.dp))
         HbText(
             brand.name,
-            style = HbType.headerBar.copy(fontSize = if (selected) 15.sp else 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.12.em),
-            color = if (selected) Color.White else palette.textDim,
+            style = HbType.headerBar.copy(fontSize = if (selected) 15.sp else 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.12.tracked),
+            color = if (selected) Tone.white else palette.textDim,
             caps = true,
             maxLines = 1,
         )
         HbText(
             brand.modelNumber,
-            style = HbType.readout.copy(fontSize = 9.5.sp, letterSpacing = 0.14.em),
+            style = HbType.readout.copy(fontSize = 9.5.sp, letterSpacing = 0.14.tracked),
             color = if (selected) color else palette.textFaint,
             caps = true,
             maxLines = 1,
@@ -353,7 +354,7 @@ private fun Rings(color: Color) {
  */
 @Composable
 private fun RadialBloom(color: Color, progress: Float) {
-    Box(Modifier.fillMaxSize().background(Color(0xFF020406).copy(alpha = 0.3f))) {
+    Box(Modifier.fillMaxSize().background(Tone.inkVoid.copy(alpha = 0.3f))) {
         // Outer wash — the agent's accent bleeding into the void
         Box(Modifier.fillMaxSize().background(
             Brush.radialGradient(
@@ -367,7 +368,7 @@ private fun RadialBloom(color: Color, progress: Float) {
         // Inner core — a soft point of light at centre
         Box(Modifier.fillMaxSize().background(
             Brush.radialGradient(
-                0.0f to Color.White.copy(alpha = 0.12f),
+                0.0f to Tone.white.copy(alpha = 0.12f),
                 0.12f to color.copy(alpha = 0.18f),
                 0.35f to Color.Transparent,
                 radius = 900f,
@@ -386,7 +387,7 @@ private fun RadialBloom(color: Color, progress: Float) {
                 style = Stroke(width = 3.dp.toPx()),
             )
             drawCircle(
-                color = Color.White.copy(alpha = 0.32f * fade),
+                color = Tone.white.copy(alpha = 0.32f * fade),
                 radius = progress * 0.82f * maxR,
                 center = center,
                 style = Stroke(width = 1.5.dp.toPx()),

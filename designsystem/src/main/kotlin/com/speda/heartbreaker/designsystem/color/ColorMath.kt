@@ -3,6 +3,7 @@
 
 package com.speda.heartbreaker.designsystem.color
 
+import com.speda.heartbreaker.designsystem.theme.ThemeTokens
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
@@ -29,9 +30,6 @@ internal object ColorMath {
     data class Rgb(val r: Double, val g: Double, val b: Double)
 
     data class Hsl(val h: Double, val s: Double, val l: Double)
-
-    private const val WHITE = "#ffffff"
-    private const val VOID = "#05070a"
 
     fun hexToRgb(hex: String): Rgb {
         val h = hex.removePrefix("#")
@@ -106,8 +104,7 @@ internal object ColorMath {
         )
     }
 
-    fun mixWhite(hex: String, t: Double): String = mix(hex, WHITE, t)
-    fun mixVoid(hex: String, t: Double): String = mix(hex, VOID, t)
+    fun mixWhite(hex: String, t: Double): String = mix(hex, ThemeTokens.WHITE, t)
 
     /** Re-hue a base colour to [hue], preserving its saturation & lightness.
      *  If [sat] is 0.0 (achromatic brand accent), base saturation drops to 0.0
@@ -115,5 +112,22 @@ internal object ColorMath {
     fun rehue(baseHex: String, hue: Double, sat: Double = 1.0): Rgb {
         val hsl = rgbToHsl(hexToRgb(baseHex))
         return hslToRgb(hue, hsl.s * sat, hsl.l)
+    }
+
+    /** How light a colour looks, 0 to 1. */
+    fun lightOf(c: Rgb): Double = (0.2126 * c.r * c.r + 0.7152 * c.g * c.g + 0.0722 * c.b * c.b) / 65025.0
+
+    /** Re-hue, then find the lightness that looks as bright as the base colour. */
+    fun rehueEven(baseHex: String, hue: Double, sat: Double = 1.0): Rgb {
+        val base = hexToRgb(baseHex)
+        val s = rgbToHsl(base).s
+        val goal = lightOf(base)
+        var low = 0.0
+        var high = 1.0
+        repeat(20) {
+            val mid = (low + high) / 2.0
+            if (lightOf(hslToRgb(hue, s * sat, mid)) < goal) low = mid else high = mid
+        }
+        return hslToRgb(hue, s * sat, high)
     }
 }

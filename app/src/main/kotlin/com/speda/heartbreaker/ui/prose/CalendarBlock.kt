@@ -3,6 +3,8 @@
 
 package com.speda.heartbreaker.ui.prose
 
+import com.speda.heartbreaker.designsystem.theme.tracked
+import com.speda.heartbreaker.designsystem.theme.hbCorner
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -40,6 +41,7 @@ import com.speda.heartbreaker.designsystem.glass.HbGlassShape
 import com.speda.heartbreaker.designsystem.glass.hbGlass
 import com.speda.heartbreaker.designsystem.theme.LocalHbPalette
 import com.speda.heartbreaker.designsystem.theme.ThemeEngine
+import com.speda.heartbreaker.designsystem.theme.Tone
 import com.speda.heartbreaker.designsystem.type.HbType
 import com.speda.heartbreaker.domain.CalDay
 import com.speda.heartbreaker.domain.CalEvent
@@ -75,17 +77,17 @@ fun CalendarBlock(raw: String, modifier: Modifier = Modifier) {
             Modifier
                 .padding(start = 8.dp, top = 8.dp)
                 .matchParentSize()
-                .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xFFBED7EB).copy(alpha = 0.018f))
-                .border(1.dp, palette.accent.copy(alpha = 0.10f), RoundedCornerShape(16.dp)),
+                .clip(hbCorner(16.dp))
+                .background(Tone.goHover.copy(alpha = 0.018f))
+                .border(1.dp, palette.accent.copy(alpha = 0.10f), hbCorner(16.dp)),
         )
         Box(
             Modifier
                 .padding(start = 4.dp, top = 4.dp)
                 .matchParentSize()
-                .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xFFBED7EB).copy(alpha = 0.025f))
-                .border(1.dp, palette.accent.copy(alpha = 0.14f), RoundedCornerShape(16.dp)),
+                .clip(hbCorner(16.dp))
+                .background(Tone.goHover.copy(alpha = 0.025f))
+                .border(1.dp, palette.accent.copy(alpha = 0.14f), hbCorner(16.dp)),
         )
 
         // Main holographic panel
@@ -103,8 +105,8 @@ fun CalendarBlock(raw: String, modifier: Modifier = Modifier) {
                         BasicText(
                             AnnotatedString(spec.title ?: t.calendar.fallbackTitle),
                             style = HbType.headerBar.copy(
-                                fontSize = 15.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.22.em,
-                                color = Color.White,
+                                fontSize = 15.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.22.tracked,
+                                color = Tone.white,
                             ),
                             maxLines = 1,
                         )
@@ -112,7 +114,7 @@ fun CalendarBlock(raw: String, modifier: Modifier = Modifier) {
                             BasicText(
                                 AnnotatedString(spec.range),
                                 style = HbType.readout.copy(
-                                    fontSize = 10.sp, letterSpacing = 0.1.em, color = palette.textFaint,
+                                    fontSize = 10.sp, letterSpacing = 0.1.tracked, color = palette.textFaint,
                                 ),
                                 modifier = Modifier.padding(top = 2.dp),
                             )
@@ -121,7 +123,7 @@ fun CalendarBlock(raw: String, modifier: Modifier = Modifier) {
                     if (monthLabel.isNotEmpty()) {
                         BasicText(
                             AnnotatedString(monthLabel),
-                            style = HbType.readout.copy(fontSize = 10.sp, letterSpacing = 0.14.em, color = palette.accent),
+                            style = HbType.readout.copy(fontSize = 10.sp, letterSpacing = 0.14.tracked, color = palette.accent),
                             maxLines = 1,
                         )
                     }
@@ -198,12 +200,12 @@ private fun DayColumn(day: CalDay, today: LocalDate) {
     Column(
         Modifier
             .width(96.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(hbCorner(10.dp))
             .background(if (isToday) palette.accent.copy(alpha = 0.10f) else Color.Transparent)
             .border(
                 1.dp,
                 if (isToday) palette.edgeBright else Color.Transparent,
-                RoundedCornerShape(10.dp),
+                hbCorner(10.dp),
             )
             .padding(horizontal = 6.dp, vertical = 9.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -211,7 +213,7 @@ private fun DayColumn(day: CalDay, today: LocalDate) {
         BasicText(
             AnnotatedString(wd),
             style = HbType.readout.copy(
-                fontSize = 9.sp, letterSpacing = 0.18.em,
+                fontSize = 9.sp, letterSpacing = 0.18.tracked,
                 color = if (isToday) palette.accentBright else palette.textFaint,
             ),
         )
@@ -244,7 +246,7 @@ private fun EventChip(ev: CalEvent) {
         Modifier
             .fillMaxWidth()
             .padding(bottom = 5.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(hbCorner(6.dp))
             .background(palette.accent.copy(alpha = 0.07f))
             .drawLeftRule(accent)
             .padding(start = 9.dp, end = 6.dp, top = 5.dp, bottom = 5.dp),
@@ -252,20 +254,20 @@ private fun EventChip(ev: CalEvent) {
         if (!ev.time.isNullOrBlank()) {
             BasicText(
                 AnnotatedString(ev.time + if (!ev.end.isNullOrBlank()) "–${ev.end}" else ""),
-                style = HbType.readout.copy(fontSize = 9.5.sp, letterSpacing = 0.06.em, color = palette.accentBright),
+                style = HbType.readout.copy(fontSize = 9.5.sp, letterSpacing = 0.06.tracked, color = palette.accentBright),
             )
         }
         BasicText(
             AnnotatedString(ev.title),
             style = HbType.headerBar.copy(
-                fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.01.em,
+                fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.01.tracked,
                 lineHeight = 1.2.em, color = palette.text,
             ),
         )
         if (!ev.location.isNullOrBlank()) {
             BasicText(
                 AnnotatedString(ev.location),
-                style = HbType.readout.copy(fontSize = 8.5.sp, letterSpacing = 0.04.em, color = palette.textFaint),
+                style = HbType.readout.copy(fontSize = 8.5.sp, letterSpacing = 0.04.tracked, color = palette.textFaint),
                 maxLines = 1,
             )
         }

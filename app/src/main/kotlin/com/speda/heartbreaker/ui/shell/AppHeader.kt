@@ -3,6 +3,8 @@
 
 package com.speda.heartbreaker.ui.shell
 
+import com.speda.heartbreaker.designsystem.theme.Look
+import com.speda.heartbreaker.designsystem.theme.tracked
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.speda.heartbreaker.designsystem.glass.HbGlassShape
 import com.speda.heartbreaker.designsystem.glass.HbGlassState
@@ -31,6 +32,7 @@ import com.speda.heartbreaker.designsystem.glass.hbGlass
 import com.speda.heartbreaker.designsystem.glass.hbSeamBottom
 import com.speda.heartbreaker.designsystem.icons.HbGlyphs
 import com.speda.heartbreaker.designsystem.theme.LocalHbPalette
+import com.speda.heartbreaker.designsystem.theme.Tone
 import com.speda.heartbreaker.designsystem.type.HbType
 import com.speda.heartbreaker.i18n.LocalStrings
 import com.speda.heartbreaker.ui.HbText
@@ -58,7 +60,7 @@ fun AppHeader(
         modifier = modifier
             .fillMaxWidth()
             .height(40.dp)
-            .background(palette.void)
+            .background(if (Look.plain) Color.Transparent else palette.void)
             .hbSeamBottom()
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -102,8 +104,8 @@ private fun QueryBox(title: String, modifier: Modifier = Modifier) {
         HbText(":", style = HbType.headerBar.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold), color = palette.accentBright)
         HbText(
             title,
-            style = HbType.headerBar.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.14.em),
-            color = Color(0xFFEAF6FA),
+            style = HbType.headerBar.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.14.tracked),
+            color = Tone.textBrand,
             caps = true,
             maxLines = 1,
         )

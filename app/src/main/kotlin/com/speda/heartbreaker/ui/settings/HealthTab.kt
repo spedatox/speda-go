@@ -3,6 +3,7 @@
 
 package com.speda.heartbreaker.ui.settings
 
+import com.speda.heartbreaker.designsystem.theme.hbCorner
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.background
@@ -19,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,6 +35,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.health.connect.client.PermissionController
+import com.speda.heartbreaker.designsystem.theme.AgentTone
 import com.speda.heartbreaker.AppGraph
 import com.speda.heartbreaker.designsystem.type.HbType
 import com.speda.heartbreaker.designsystem.theme.LocalHbPalette
@@ -52,7 +53,7 @@ import java.util.Locale
 
 /** Atomix's signature green — the health surfaces tint to the agent that owns
  *  the data, not to whichever agent happens to be selected. */
-private val AtomixGreen = Color(0xFF3FAE74)
+private val AtomixGreen = AgentTone.atomix
 
 /**
  * Settings ▸ HEALTH (docs/ATOMIX_HEALTH_SYNC.md §1.1).
@@ -281,16 +282,16 @@ private fun TypeRow(
                 .size(18.dp)
                 .background(
                     if (checked) AtomixGreen.copy(alpha = 0.30f) else Color.Transparent,
-                    RoundedCornerShape(4.dp),
+                    hbCorner(4.dp),
                 )
                 .border(
                     1.dp,
                     if (checked) AtomixGreen.copy(alpha = 0.7f) else palette.edge,
-                    RoundedCornerShape(4.dp),
+                    hbCorner(4.dp),
                 ),
             contentAlignment = Alignment.Center,
         ) {
-            if (checked) Box(Modifier.size(8.dp).background(AtomixGreen, RoundedCornerShape(2.dp)))
+            if (checked) Box(Modifier.size(8.dp).background(AtomixGreen, hbCorner(2.dp)))
         }
         HbText(label, style = HbType.read.copy(fontSize = 14.sp), color = palette.text, modifier = Modifier.weight(1f))
         if (checked && !granted) {

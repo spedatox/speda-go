@@ -3,6 +3,8 @@
 
 package com.speda.heartbreaker.ui.chat
 
+import com.speda.heartbreaker.designsystem.theme.tracked
+import com.speda.heartbreaker.designsystem.theme.hbCorner
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,12 +34,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.speda.heartbreaker.data.Downloader
 import com.speda.heartbreaker.designsystem.glass.HbGlassShape
 import com.speda.heartbreaker.designsystem.glass.hbGlass
 import com.speda.heartbreaker.designsystem.theme.LocalHbPalette
+import com.speda.heartbreaker.designsystem.theme.Tone
 import com.speda.heartbreaker.designsystem.type.HbType
 import com.speda.heartbreaker.domain.AppConfig
 import com.speda.heartbreaker.domain.FileMeta
@@ -105,9 +106,9 @@ fun FileCard(
         Box(
             Modifier
                 .size(38.dp)
-                .clip(RoundedCornerShape(9.dp))
+                .clip(hbCorner(9.dp))
                 .background(palette.accent.copy(alpha = 0.14f))
-                .border(1.dp, palette.accent.copy(alpha = 0.28f), RoundedCornerShape(9.dp)),
+                .border(1.dp, palette.accent.copy(alpha = 0.28f), hbCorner(9.dp)),
             contentAlignment = Alignment.Center,
         ) { DocGlyph(palette.accentBright) }
 
@@ -120,7 +121,7 @@ fun FileCard(
             )
             BasicText(
                 AnnotatedString("${file.kind} · ${fmtBytes(file.size)}"),
-                style = HbType.readout.copy(fontSize = 10.sp, letterSpacing = 0.06.em, color = palette.textFaint),
+                style = HbType.readout.copy(fontSize = 10.sp, letterSpacing = 0.06.tracked, color = palette.textFaint),
                 modifier = Modifier.padding(top = 2.dp),
             )
         }
@@ -128,20 +129,20 @@ fun FileCard(
         // Amber DOWNLOAD chip
         Row(
             Modifier
-                .clip(RoundedCornerShape(9.dp))
-                .background(Color(0xFFD99C44).copy(alpha = if (busy) 0.10f else 0.16f))
-                .border(1.dp, Color(0xFFF2B75C).copy(alpha = 0.45f), RoundedCornerShape(9.dp))
+                .clip(hbCorner(9.dp))
+                .background(Tone.amber.copy(alpha = if (busy) 0.10f else 0.16f))
+                .border(1.dp, Tone.amberBright.copy(alpha = 0.45f), hbCorner(9.dp))
                 .clickable(enabled = !busy, onClickLabel = t.fileCard.download, role = Role.Button) { download() }
                 .padding(horizontal = 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            DownloadGlyph(Color(0xFFF6D9A8))
+            DownloadGlyph(Tone.goAmberText)
             BasicText(
                 AnnotatedString(downloadLabel),
                 style = HbType.headerBar.copy(
-                    fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.1.em,
-                    color = if (done) palette.green else Color(0xFFF6D9A8),
+                    fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.1.tracked,
+                    color = if (done) palette.green else Tone.goAmberText,
                 ),
             )
         }
